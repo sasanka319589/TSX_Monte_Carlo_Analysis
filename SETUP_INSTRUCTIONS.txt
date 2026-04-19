@@ -1,0 +1,287 @@
+================================================================================
+  TSX MONTE CARLO ANALYSIS - SETUP INSTRUCTIONS
+================================================================================
+
+PROJECT LOCATION:
+  /Users/sasankasrikakolapu/Downloads/TSX-Monte-Carlo-Analysis/
+
+================================================================================
+STEP-BY-STEP INSTALLATION
+================================================================================
+
+1. OPEN TERMINAL
+   ───────────────────────────────────────────────────────────────────────────
+   Open your Terminal application.
+
+2. NAVIGATE TO PROJECT FOLDER
+   ───────────────────────────────────────────────────────────────────────────
+   cd ~/Downloads/TSX-Monte-Carlo-Analysis
+
+3. CREATE PYTHON VIRTUAL ENVIRONMENT
+   ───────────────────────────────────────────────────────────────────────────
+   python3 -m venv venv
+
+   This creates an isolated Python environment for this project.
+
+4. ACTIVATE VIRTUAL ENVIRONMENT
+   ───────────────────────────────────────────────────────────────────────────
+   source venv/bin/activate
+
+   You should see (venv) at the start of your terminal prompt.
+
+5. INSTALL DEPENDENCIES
+   ───────────────────────────────────────────────────────────────────────────
+   pip install -r requirements.txt
+
+   This installs all required packages:
+   - numpy (numerical computing)
+   - pandas (data manipulation)
+   - matplotlib (plotting)
+   - seaborn (statistical plots)
+   - scipy (statistics)
+   - scikit-learn (machine learning)
+   - yfinance (financial data)
+   - jupyter (notebooks)
+   - pyyaml (configuration)
+   - plotly (interactive plots)
+
+   Expected installation time: 2-5 minutes
+
+6. LAUNCH JUPYTER NOTEBOOK
+   ───────────────────────────────────────────────────────────────────────────
+   jupyter notebook
+
+   Your browser should open automatically with the Jupyter interface.
+
+7. OPEN THE QUICK START NOTEBOOK
+   ───────────────────────────────────────────────────────────────────────────
+   Navigate to: notebooks/01_Quick_Start_TSX_Analysis.ipynb
+   
+   Click to open the notebook.
+
+8. RUN THE NOTEBOOK
+   ───────────────────────────────────────────────────────────────────────────
+   
+   Click the cell (top-left area with code)
+   Press: Shift + Enter  (to run the cell)
+   Or click the "Run" button in the toolbar
+   
+   Run all cells in order from top to bottom.
+
+================================================================================
+EXPECTED OUTPUT
+================================================================================
+
+After running the notebook, you should see:
+
+✅ Import confirmation
+✅ TSX stock data fetched (RY.TO, TD.TO, BNS.TO)
+✅ Return statistics displayed
+✅ 5 professional visualizations
+✅ Risk metrics calculated (VaR, Sharpe Ratio, etc.)
+✅ Analysis summary and insights
+
+Total execution time: ~2-3 minutes
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+TSX-Monte-Carlo-Analysis/
+├── src/                    # Python modules (ready to use)
+│   ├── data_fetcher.py     # Fetch TSX data
+│   ├── monte_carlo.py      # MC simulations
+│   ├── risk_metrics.py     # Risk calculations
+│   └── visualization.py    # Plotting tools
+├── notebooks/              # Jupyter notebooks
+│   └── 01_Quick_Start_TSX_Analysis.ipynb  # Tutorial
+├── data/                   # Data storage
+│   ├── raw/                # Raw downloaded data
+│   └── processed/          # Processed data
+├── results/                # Analysis outputs
+│   ├── simulations/        # MC results
+│   ├── plots/              # Visualizations
+│   └── reports/            # Reports
+├── config.yaml             # Configuration
+├── requirements.txt        # Dependencies
+├── README.md               # Full documentation
+├── QUICK_START.md          # Setup guide
+└── PROJECT_COMPLETE.md     # Completion summary
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "ModuleNotFoundError: No module named 'yfinance'"
+SOLUTION: You probably forgot to activate the virtual environment.
+          Run: source venv/bin/activate
+
+PROBLEM: "pip: command not found"
+SOLUTION: You need Python 3 installed. 
+          Run: python3 -m pip install -r requirements.txt
+
+PROBLEM: Connection error when fetching data
+SOLUTION: Check your internet connection. yfinance servers might be down.
+          Try running again in a few minutes.
+
+PROBLEM: Notebook kernel crashes
+SOLUTION: Reduce num_simulations from 10000 to 5000 in the notebook.
+          Some computers have less memory.
+
+PROBLEM: Plots don't show in notebook
+SOLUTION: Add this line to the first code cell:
+          %matplotlib inline
+
+PROBLEM: "jupyter: command not found"
+SOLUTION: Activate virtual environment first:
+          source venv/bin/activate
+          Then: jupyter notebook
+
+================================================================================
+WHAT YOU'LL LEARN
+================================================================================
+
+1. Fetch real financial data from Yahoo Finance
+2. Calculate stock returns and volatility
+3. Implement Monte Carlo simulations
+4. Use Geometric Brownian Motion for price modeling
+5. Visualize simulated price paths
+6. Calculate Value at Risk (VaR)
+7. Compute confidence intervals
+8. Analyze risk metrics (Sharpe Ratio, etc.)
+9. Compare multiple stocks
+10. Make data-driven investment decisions
+
+================================================================================
+KEY FILES TO READ
+================================================================================
+
+Start with:
+1. This file (SETUP_INSTRUCTIONS.txt) ← You are here
+2. README.md - Full documentation
+3. QUICK_START.md - Quick start guide
+4. PROJECT_COMPLETE.md - Project overview
+
+Then:
+5. notebooks/01_Quick_Start_TSX_Analysis.ipynb - Interactive tutorial
+6. src/data_fetcher.py - Data collection code
+7. src/monte_carlo.py - Simulation engine
+8. config.yaml - Configuration options
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+Immediate (now):
+  1. Install dependencies: pip install -r requirements.txt
+  2. Launch Jupyter: jupyter notebook
+  3. Run the quick start notebook
+
+Short-term (today):
+  4. Explore the Python modules in src/
+  5. Modify parameters and re-run simulations
+  6. Save results to results/ folder
+
+Medium-term (this week):
+  7. Create additional analysis notebooks
+  8. Implement portfolio optimization
+  9. Build custom visualizations
+
+Advanced (ongoing):
+  10. Add more stocks and sectors
+  11. Implement machine learning models
+  12. Create real-time monitoring
+  13. Build production pipeline
+
+================================================================================
+USEFUL COMMANDS
+================================================================================
+
+# Activate virtual environment
+source venv/bin/activate
+
+# Deactivate virtual environment
+deactivate
+
+# Install specific package
+pip install package_name
+
+# List installed packages
+pip list
+
+# Update pip
+pip install --upgrade pip
+
+# Launch Jupyter
+jupyter notebook
+
+# Stop Jupyter server
+Press Ctrl+C in terminal
+
+# Run Python directly
+python script.py
+
+# Check Python version
+python3 --version
+
+================================================================================
+RESOURCES
+================================================================================
+
+Documentation:
+  - README.md (in this folder)
+  - QUICK_START.md (in this folder)
+  - PROJECT_COMPLETE.md (in this folder)
+
+Libraries:
+  - yfinance: https://github.com/ranaroussi/yfinance
+  - NumPy: https://numpy.org/
+  - Pandas: https://pandas.pydata.org/
+  - Matplotlib: https://matplotlib.org/
+
+Python Learning:
+  - Python Docs: https://docs.python.org/3/
+  - Jupyter Guide: https://jupyter.org/
+
+Finance Learning:
+  - TSX Index: https://www.tsx.com/
+  - Monte Carlo: https://en.wikipedia.org/wiki/Monte_Carlo_method
+  - Value at Risk: https://en.wikipedia.org/wiki/Value_at_risk
+
+================================================================================
+SUPPORT
+================================================================================
+
+If you encounter issues:
+
+1. Check TROUBLESHOOTING section above
+2. Review README.md for detailed explanations
+3. Check error messages carefully
+4. Try running cells one at a time
+5. Search Google for specific error messages
+
+Common errors are usually:
+  - Missing dependencies (pip install)
+  - Wrong Python version (need Python 3.8+)
+  - Virtual environment not activated
+  - Internet connection issues
+
+================================================================================
+SUCCESS!
+================================================================================
+
+If you see:
+  ✅ "All libraries imported successfully!"
+  ✅ Stock data displayed
+  ✅ Visualizations showing
+  ✅ Risk metrics calculated
+
+Then your project is working perfectly!
+
+Start exploring and have fun with the analysis! 📊
+
+================================================================================
+
+Questions? See README.md for comprehensive documentation.
+
+Happy analyzing! 📈

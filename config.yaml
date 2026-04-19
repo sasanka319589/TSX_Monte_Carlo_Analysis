@@ -1,0 +1,98 @@
+# TSX Monte Carlo Analysis Configuration
+
+# TSX Stocks to Analyze
+stocks:
+  banks:
+    - symbol: RY.TO
+      name: Royal Bank of Canada
+    - symbol: TD.TO
+      name: Toronto-Dominion Bank
+    - symbol: BNS.TO
+      name: Bank of Nova Scotia
+    - symbol: CM.TO
+      name: Canadian Imperial Bank of Commerce
+    - symbol: BMO.TO
+      name: Bank of Montreal
+  
+  energy:
+    - symbol: CNQ.TO
+      name: Canadian Natural Resources
+    - symbol: SU.TO
+      name: Suncor Energy
+    - symbol: CVE.TO
+      name: Cenovus Energy
+  
+  mining:
+    - symbol: ABX.TO
+      name: Barrick Gold Corporation
+    - symbol: WPM.TO
+      name: Wheaton Precious Metals
+  
+  tech_telecom:
+    - symbol: BCE.TO
+      name: Bell Canada Enterprises
+    - symbol: RCI.B.TO
+      name: Rogers Communications
+    - symbol: LSPD.TO
+      name: Lightspeed Commerce Inc.
+
+# Default Portfolio (for portfolio analysis)
+default_portfolio:
+  - symbol: RY.TO
+    weight: 0.25
+  - symbol: TD.TO
+    weight: 0.25
+  - symbol: BNS.TO
+    weight: 0.25
+  - symbol: CM.TO
+    weight: 0.25
+
+# Monte Carlo Simulation Parameters
+simulation:
+  num_simulations: 10000        # Number of price paths to simulate
+  days: 252                     # Trading days (approx 1 year)
+  random_seed: 42              # For reproducibility
+  confidence_level: 0.95       # Confidence level for VaR/ES
+
+# Data Collection Parameters
+data:
+  period: 5y                   # Historical data period
+  interval: 1d                 # Daily data
+  start_date: null             # If null, uses period
+  end_date: null               # If null, uses today
+
+# Visualization Parameters
+visualization:
+  figsize:
+    - 12
+    - 8
+  dpi: 100
+  style: seaborn
+  color_palette: husl
+  show_percentiles:
+    - 5
+    - 25
+    - 50
+    - 75
+    - 95
+
+# Risk Analysis Parameters
+risk_analysis:
+  var_confidence: 0.95
+  es_confidence: 0.95
+  max_drawdown_window: 252     # Trading days window
+  sharpe_ratio_rf_rate: 0.03   # Risk-free rate (3% annually)
+
+# Output Directories
+output:
+  raw_data: data/raw
+  processed_data: data/processed
+  simulations: results/simulations
+  plots: results/plots
+  reports: results/reports
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/analysis.log
